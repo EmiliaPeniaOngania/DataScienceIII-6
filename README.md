@@ -1,68 +1,111 @@
-Entrega #6 – Diseño de Métricas para un Caso de Uso Empresarial de Análisis de Sentimiento
-Caso de Uso Seleccionado
-Atención al Cliente
-Las empresas reciben diariamente miles de comentarios de clientes a través de redes sociales, formularios de contacto, encuestas y plataformas de reseñas. El análisis de sentimiento permite identificar rápidamente opiniones positivas, negativas o neutras para mejorar la experiencia del cliente y detectar problemas recurrentes.
-
-Objetivos
-Los objetivos principales son:
-Medir la satisfacción general de los clientes.
-Detectar tempranamente problemas en productos o servicios.
-Evaluar el impacto de acciones de mejora implementadas por la empresa.
-Priorizar casos críticos que requieran atención inmediata.
-
-Métricas Seleccionadas
-1. Porcentaje de Sentimientos Negativos
-Definición:
-Porcentaje de comentarios clasificados como negativos sobre el total de comentarios analizados.
-Importancia:
-Permite identificar rápidamente problemas de satisfacción y monitorear tendencias negativas que podrían afectar la reputación de la empresa.
-Fórmula:
-Sentimientos Negativos / Total de Comentarios × 100
-
-2. Índice Neto de Sentimiento (NSI)
-Definición:
-Diferencia entre el porcentaje de comentarios positivos y negativos.
-Importancia:
-Proporciona una visión general del sentimiento de los clientes hacia la empresa.
-Fórmula:
-(% Positivos - % Negativos)
-
-3. Tiempo Medio de Resolución de Casos Negativos
-Definición:
-Tiempo promedio que tarda la empresa en responder y resolver reclamos identificados mediante análisis de sentimiento.
-Importancia:
-Permite evaluar la eficiencia del equipo de atención al cliente y su capacidad para gestionar situaciones problemáticas.
-Fórmula:
-Suma de tiempos de resolución / Total de casos resueltos
-
-Métrica
+Caso de Uso de Negocio
+Problema de Negocio
+Las organizaciones reciben diariamente miles de comentarios provenientes de redes sociales, formularios de contacto, encuestas de satisfacción y plataformas de reseñas. Analizar manualmente este volumen de información resulta costoso y poco eficiente, dificultando la detección temprana de problemas que afectan la experiencia del cliente.
+La falta de identificación oportuna de comentarios negativos puede generar pérdida de clientes, deterioro de la reputación de la marca y disminución de los niveles de satisfacción.
+Para abordar este problema se propone la utilización de técnicas de Procesamiento de Lenguaje Natural (NLP) orientadas al análisis automático de sentimiento.
+Técnicas de NLP Aplicadas
+Las técnicas seleccionadas cumplen funciones específicas dentro del proceso de análisis:
+Técnica
 Objetivo
-Indicador
-% de Sentimientos Negativos
-Detectar problemas de satisfacción
-Menor porcentaje indica mejor percepción
-Índice Neto de Sentimiento (NSI)
-Medir percepción general de la marca
-Valores positivos indican predominio de opiniones favorables
-Tiempo Medio de Resolución
-Evaluar eficiencia operativa
-Menor tiempo implica mejor atención al cliente
+Limpieza de texto
+Eliminar ruido, caracteres irrelevantes y mejorar la calidad de los datos.
+Tokenización
+Dividir los textos en unidades lingüísticas analizables.
+Eliminación de stopwords
+Reducir palabras de poco valor semántico.
+Lematización
+Unificar diferentes formas de una misma palabra.
+Análisis de sentimiento
+Clasificar automáticamente las opiniones como positivas, negativas o neutrales.
 
+Estas técnicas permiten transformar grandes volúmenes de texto no estructurado en información útil para la toma de decisiones empresariales.
+Métricas y KPIs de Negocio
+KPI 1: Porcentaje de Sentimientos Negativos
+Definición
+Representa la proporción de comentarios negativos sobre el total de comentarios analizados.
+Fórmula
+Porcentaje de Sentimientos Negativos = (Comentarios Negativos / Total de Comentarios) × 100
+Utilidad
+Permite monitorear la satisfacción de los clientes y detectar incrementos en reclamos o experiencias desfavorables.
 
+KPI 2: Índice Neto de Sentimiento (NSI)
+Definición
+Mide la diferencia entre la proporción de comentarios positivos y negativos.
+Fórmula
+NSI = % Positivos − % Negativos
+Utilidad
+Proporciona una visión general de la percepción de los clientes respecto de la empresa, productos o servicios.
+Interpretación:
+NSI positivo: predominan opiniones favorables.
+NSI cercano a cero: opiniones equilibradas.
+NSI negativo: predominan opiniones desfavorables.
 
-Método de Recolección de Datos
-La información se obtendrá mediante:
-Comentarios publicados en redes sociales.
-Encuestas de satisfacción.
-Formularios de atención al cliente.
-Plataformas de reseñas online.
-Registros del sistema CRM de la empresa.
-Los textos recopilados serán procesados mediante técnicas de Procesamiento de Lenguaje Natural (NLP) para clasificar automáticamente el sentimiento de cada comentario.
+KPI 3: Tiempo Medio de Resolución de Casos Negativos
+Definición
+Tiempo promedio necesario para resolver reclamos detectados mediante análisis de sentimiento.
+Fórmula
+Tiempo Medio de Resolución = Suma de tiempos de resolución / Total de casos resueltos
+Utilidad
+Permite evaluar la eficiencia operativa de los equipos de atención al cliente.
 
+KPI 4: Tasa de Recuperación de Casos Negativos
+Definición
+Porcentaje de casos inicialmente negativos que fueron resueltos satisfactoriamente.
+Fórmula
+Tasa de Recuperación = (Casos Resueltos / Casos Negativos Totales) × 100
+Utilidad
+Mide la efectividad de las acciones correctivas implementadas por la organización.
+Evaluación del Modelo
+La evaluación del desempeño del modelo de análisis de sentimiento no debe limitarse únicamente al accuracy.
+Accuracy
+Mide la proporción total de predicciones correctas.
+Sin embargo, puede resultar engañoso cuando existe desbalance entre las clases.
+Desbalance de Clases
+En muchos escenarios reales predominan los comentarios positivos, mientras que los negativos representan una proporción menor.
+Por ejemplo:
+Positivos: 80%
+Neutrales: 15%
+Negativos: 5%
+Un modelo que clasifique todos los comentarios como positivos podría alcanzar un accuracy elevado sin aportar valor real al negocio.
+Precisión
+Mide qué porcentaje de las predicciones negativas realizadas por el modelo son efectivamente negativas.
+Es importante para evitar falsas alarmas.
+Recall
+Mide qué porcentaje de los comentarios negativos reales logra detectar el modelo.
+Es especialmente relevante porque los comentarios negativos suelen representar oportunidades de mejora o riesgos para la organización.
+F1 Score
+Combina Precision y Recall en una única métrica equilibrada.
+Resulta especialmente útil cuando existe desbalance entre clases.
+Errores Sistemáticos
+Un error particularmente crítico es el falso negativo:
+Comentario negativo real.
+Clasificado incorrectamente como positivo o neutral.
+Este tipo de error puede provocar que reclamos importantes no sean atendidos oportunamente, afectando la satisfacción del cliente.
+Riesgos y Consideraciones Éticas
+Sesgos en los Datos
+Los modelos pueden aprender patrones sesgados presentes en los datos históricos.
+Por ello es importante monitorear periódicamente el comportamiento del sistema y validar los resultados obtenidos.
+Privacidad de la Información
+Los comentarios utilizados para entrenamiento y análisis deben cumplir con las políticas de protección de datos y privacidad de la organización.
+Se recomienda anonimizar información sensible antes de procesarla.
+Transparencia
+Las decisiones estratégicas no deben depender exclusivamente de un modelo automatizado.
+Los resultados deben ser interpretados como apoyo para la toma de decisiones.
+Supervisión Humana
+Los casos críticos identificados por el sistema deben ser revisados por especialistas antes de ejecutar acciones relevantes.
 Implementación Propuesta
-Los comentarios recopilados serán almacenados en una base de datos y procesados mediante técnicas de Procesamiento de Lenguaje Natural (NLP). Un modelo de análisis de sentimiento clasificará cada comentario como positivo, negativo o neutral. Posteriormente se calcularán las métricas definidas y se visualizarán mediante dashboards para facilitar la toma de decisiones por parte de la empresa.
-
+Los comentarios recopilados serán almacenados en una base de datos y procesados mediante técnicas de Procesamiento de Lenguaje Natural.
+El flujo de trabajo incluirá:
+Recolección de comentarios.
+Limpieza y preprocesamiento de texto.
+Tokenización y lematización.
+Clasificación de sentimiento.
+Cálculo automático de KPIs.
+Visualización mediante dashboards ejecutivos.
+La información obtenida permitirá identificar tendencias, detectar problemas emergentes y priorizar acciones de mejora.
 Conclusión
-El análisis de sentimiento aplicado a atención al cliente permite transformar grandes volúmenes de opiniones en indicadores accionables para la organización.
-Las métricas seleccionadas permiten medir tanto la percepción de los clientes como la capacidad de respuesta de la empresa, facilitando la toma de decisiones orientadas a mejorar la experiencia del usuario y fortalecer la relación con los clientes.
+El análisis de sentimiento constituye una herramienta estratégica para transformar información textual en conocimiento accionable.
+La combinación de técnicas de NLP, métricas operativas y KPIs de negocio permite detectar tempranamente problemas de satisfacción, optimizar los procesos de atención al cliente y fortalecer la relación con los usuarios.
+Además, la incorporación de métricas de evaluación avanzadas y consideraciones éticas contribuye a garantizar un uso responsable y efectivo de los modelos de inteligencia artificial dentro de las organizaciones.
+
 
